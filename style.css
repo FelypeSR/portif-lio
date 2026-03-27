@@ -1,0 +1,179 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #5f2c82, #49a09d);
+  color: white;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 80%;
+  margin: 20px auto;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-around;
+  border-radius: 20px;
+
+  background: linear-gradient(270deg, #6a11cb, #2575fc, #ff416c);
+  background-size: 400% 400%;
+  animation: gradientMove 8s ease infinite;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.navbar a {
+  position: relative;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 12px;
+  transition: 0.3s;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: white;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  transform: translateY(-3px);
+  text-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  justify-content: center; /* Centraliza o bloco inteiro na tela */
+  gap: 60px; /* Define o espaço exato entre o Avatar, o Texto e os Cards */
+  align-items: flex-start; /* Alinha todos pelo topo, fica mais harmônico */
+  width: 90%; /* Pode deixar 90% ou 80%, mas centralizado fica melhor */
+  max-width: 1100px; /* Trava uma largura máxima para não esticar em monitores Ultrawide */
+  margin: auto;
+  margin-top: 50px;
+}
+
+/* AVATAR */
+.avatar {
+  width: 200px; /* Reduzi para ficar com aspecto de avatar pequeno */
+  height: 200px;
+  border-radius: 20px; /* Se quiser totalmente redondo, mude para 50% */
+  background: #ccc;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  flex-shrink: 0; /* Impede que o texto esprema o avatar em telas menores */
+}
+
+/* NOVO: Estilizando a imagem dentro do avatar */
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Faz a imagem preencher o quadrado sem distorcer */
+  border-radius: 20px; /* Deve ser igual ao border-radius da div .avatar */
+}
+/* TEXTO */
+.content {
+  max-width: 800px;
+  text-align: justify;
+  hyphens: auto;
+  line-height: 1.5;
+
+}
+
+.content h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.content p {
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+/* CARDS */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.card {
+  width: 120px;
+  padding: 10px;
+  border-radius: 15px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+/* =========================================
+   RESPONSIVIDADE (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+  
+  /* Permite que os botões da navbar desçam de linha se não couberem na tela */
+  .navbar {
+    width: 95%;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  /* Muda a direção do container de linha (horizontal) para coluna (vertical) */
+  .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px; /* Reduz o espaço entre os blocos no mobile */
+    margin-top: 30px;
+  }
+
+  /* Centraliza o texto no mobile e dá uma margem para não colar nas bordas */
+  .content {
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  /* Muda os cards para ficarem lado a lado (horizontal) debaixo do texto */
+  .side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Ajusta o tamanho dos cards para caberem melhor na tela do celular */
+  .card {
+    width: 100px;
+  }
+}
