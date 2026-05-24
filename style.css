@@ -1,179 +1,636 @@
-/* RESET */
+/* =========================================
+   RESET
+========================================= */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
+}
+
+:root {
+  --glass: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.12);
+  --text: rgba(255,255,255,0.92);
+  --soft: rgba(255,255,255,0.65);
 }
 
 body {
-  height: 100vh;
-  background: linear-gradient(135deg, #5f2c82, #49a09d);
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  font-family: 'IBM Plex Sans', sans-serif;
   color: white;
+
+  background:
+    linear-gradient(135deg, #1e1f4b 0%, #41295a 45%, #2f0743 100%);
+
+  position: relative;
 }
 
-/* NAVBAR */
+/* =========================================
+   BACKGROUND LIGHTS
+========================================= */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+}
+
+body::before {
+  width: 500px;
+  height: 500px;
+
+  background: #7b2ff7;
+
+  top: -150px;
+  left: -100px;
+
+  opacity: 0.35;
+}
+
+body::after {
+  width: 450px;
+  height: 450px;
+
+  background: #00c6ff;
+
+  bottom: -120px;
+  right: -120px;
+
+  opacity: 0.25;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
 .navbar {
-  width: 80%;
-  margin: 20px auto;
-  padding: 15px 30px;
+  width: 88%;
+  max-width: 1200px;
+
+  margin: 30px auto;
+
+  padding: 18px 30px;
+
   display: flex;
   justify-content: space-around;
-  border-radius: 20px;
+  align-items: center;
 
-  background: linear-gradient(270deg, #6a11cb, #2575fc, #ff416c);
-  background-size: 400% 400%;
-  animation: gradientMove 8s ease infinite;
+  border-radius: 22px;
 
-  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-}
+  background: rgba(255,255,255,0.06);
 
-@keyframes gradientMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  border: 1px solid var(--border);
+
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 8px 30px rgba(0,0,0,0.25);
 }
 
 .navbar a {
   position: relative;
-  color: white;
+
   text-decoration: none;
-  font-weight: bold;
-  padding: 8px 12px;
-  transition: 0.3s;
+
+  color: white;
+
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+
+  transition: 0.3s ease;
 }
 
 .navbar a::after {
   content: "";
+
   position: absolute;
-  left: 0;
-  bottom: -5px;
+
   width: 0%;
   height: 2px;
+
+  left: 0;
+  bottom: -6px;
+
+  border-radius: 999px;
+
   background: white;
-  transition: 0.3s;
+
+  transition: 0.3s ease;
 }
 
 .navbar a:hover {
-  transform: translateY(-3px);
-  text-shadow: 0 0 10px rgba(255,255,255,0.8);
+  transform: translateY(-2px);
+
+  text-shadow:
+    0 0 15px rgba(255,255,255,0.5);
 }
 
 .navbar a:hover::after {
   width: 100%;
 }
 
-/* CONTAINER */
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
 .container {
-  display: flex;
-  justify-content: center; /* Centraliza o bloco inteiro na tela */
-  gap: 60px; /* Define o espaço exato entre o Avatar, o Texto e os Cards */
-  align-items: flex-start; /* Alinha todos pelo topo, fica mais harmônico */
-  width: 90%; /* Pode deixar 90% ou 80%, mas centralizado fica melhor */
-  max-width: 1100px; /* Trava uma largura máxima para não esticar em monitores Ultrawide */
+  width: 88%;
+  max-width: 1250px;
+
   margin: auto;
-  margin-top: 50px;
+
+  min-height: 80vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 60px;
 }
 
-/* AVATAR */
+/* =========================================
+   AVATAR
+========================================= */
+
 .avatar {
-  width: 200px; /* Reduzi para ficar com aspecto de avatar pequeno */
-  height: 200px;
-  border-radius: 20px; /* Se quiser totalmente redondo, mude para 50% */
-  background: #ccc;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-  flex-shrink: 0; /* Impede que o texto esprema o avatar em telas menores */
+  width: 260px;
+  height: 260px;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  border-radius: 32px;
+
+  border: 1px solid var(--border);
+
+  background: rgba(255,255,255,0.05);
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.35),
+    0 0 40px rgba(123,47,247,0.18);
 }
 
-/* NOVO: Estilizando a imagem dentro do avatar */
 .avatar img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Faz a imagem preencher o quadrado sem distorcer */
-  border-radius: 20px; /* Deve ser igual ao border-radius da div .avatar */
-}
-/* TEXTO */
-.content {
-  max-width: 800px;
-  text-align: justify;
-  hyphens: auto;
-  line-height: 1.5;
 
+  object-fit: cover;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.content {
+  max-width: 700px;
 }
 
 .content h1 {
-  font-size: 28px;
-  margin-bottom: 10px;
+  font-family: 'Inter', sans-serif;
+
+  font-size: 4rem;
+  line-height: 1;
+
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  color: var(--soft);
+
+  font-size: 1.1rem;
+
+  margin-bottom: 25px;
+
+  line-height: 1.7;
 }
 
 .content p {
-  line-height: 1.5;
-  opacity: 0.9;
+  color: var(--soft);
+
+  line-height: 1.8;
+
+  margin-bottom: 18px;
 }
 
-/* CARDS */
+/* =========================================
+   TECH STACK
+========================================= */
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 25px;
+}
+
+.tech-stack span {
+  padding: 10px 16px;
+
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.06);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(8px);
+
+  font-size: 14px;
+
+  transition: 0.3s ease;
+}
+
+.tech-stack span:hover {
+  transform: translateY(-4px);
+
+  background: rgba(255,255,255,0.1);
+}
+
+/* =========================================
+   PROJECTS
+========================================= */
+
+.projects {
+  margin-top: 45px;
+}
+
+.projects h2 {
+  font-family: 'Inter', sans-serif;
+
+  margin-bottom: 20px;
+
+  font-size: 2rem;
+}
+
+.project-grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 20px;
+}
+
+.project-card {
+  padding: 20px;
+
+  border-radius: 24px;
+
+  background: rgba(255,255,255,0.06);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+
+  cursor: pointer;
+}
+
+.project-card:hover {
+  background: rgba(255,255,255,0.08);
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.3),
+    0 0 20px rgba(123,47,247,0.2);
+}
+
+.project-card h3 {
+  font-family: 'Inter', sans-serif;
+
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  font-size: 14px;
+}
+
+/* =========================================
+   PERSONALITY CARDS
+========================================= */
+
 .side {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+
+  gap: 22px;
 }
 
 .card {
-  width: 120px;
-  padding: 10px;
-  border-radius: 15px;
-  text-align: center;
+  width: 200px;
+  min-height: 250px;
 
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  padding: 14px;
+
+  border-radius: 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: rgba(255,255,255,0.08);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(14px);
+
+  overflow: hidden;
+
+  position: relative;
+
+  transition:
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  background: rgba(123,47,247,0.25);
+
+  filter: blur(80px);
+
+  top: -60px;
+  right: -60px;
+
+  opacity: 0;
+
+  transition: opacity 0.4s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  background: rgba(255,255,255,0.1);
+
+  box-shadow:
+    0 12px 35px rgba(0,0,0,0.35),
+    0 0 20px rgba(123,47,247,0.2);
 }
 
 .card img {
   width: 100%;
-  border-radius: 10px;
+  height: 130px;
+
+  object-fit: cover;
+
+  border-radius: 18px;
+
+  margin-bottom: 14px;
+}
+
+.card-tag {
+  display: inline-block;
+
+  width: fit-content;
+
+  padding: 6px 12px;
+
+  margin-bottom: 12px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  background: rgba(255,255,255,0.08);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  color: rgba(255,255,255,0.75);
 }
 
 .card p {
-  font-size: 12px;
-  margin-top: 5px;
-}
-/* =========================================
-   RESPONSIVIDADE (MOBILE)
-   ========================================= */
-@media (max-width: 768px) {
-  
-  /* Permite que os botões da navbar desçam de linha se não couberem na tela */
-  .navbar {
-    width: 95%;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 10px;
-  }
+  font-size: 14px;
 
-  /* Muda a direção do container de linha (horizontal) para coluna (vertical) */
+  line-height: 1.6;
+
+  color: rgba(255,255,255,0.75);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
   .container {
     flex-direction: column;
-    align-items: center;
-    gap: 30px; /* Reduz o espaço entre os blocos no mobile */
-    margin-top: 30px;
-  }
 
-  /* Centraliza o texto no mobile e dá uma margem para não colar nas bordas */
-  .content {
     text-align: center;
-    padding: 0 20px;
+
+    padding-bottom: 50px;
   }
 
-  /* Muda os cards para ficarem lado a lado (horizontal) debaixo do texto */
+  .content h1 {
+    font-size: 3rem;
+  }
+
+  .tech-stack {
+    justify-content: center;
+  }
+
   .side {
     flex-direction: row;
     flex-wrap: wrap;
+
     justify-content: center;
-    width: 100%;
   }
 
-  /* Ajusta o tamanho dos cards para caberem melhor na tela do celular */
   .card {
-    width: 100px;
+    width: 180px;
+    min-height: 220px;
   }
+}
+
+@media (max-width: 768px) {
+
+  .navbar {
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    width: 95%;
+  }
+
+  .content h1 {
+    font-size: 2.4rem;
+  }
+
+  .avatar {
+    width: 220px;
+    height: 220px;
+  }
+
+  .card {
+    width: 150px;
+  }
+}
+.find-me {
+  margin-top: 70px;
+}
+
+.find-me h2 {
+  font-family: 'Inter', sans-serif;
+
+  font-size: 2rem;
+
+  margin-bottom: 25px;
+}
+
+.social-grid {
+  display: flex;
+
+  justify-content: center;
+  align-items: stretch;
+
+  gap: 22px;
+
+  width: 100%;
+}
+
+
+.social-card {
+  position: relative;
+
+  width: 190px;
+  height: 140px;
+
+  padding: 22px;
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  text-decoration: none;
+
+  color: white;
+
+  background: rgba(255,255,255,0.06);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(12px);
+
+  transition: 0.35s ease;
+}
+
+.social-card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(circle at top right,
+    rgba(123,47,247,0.35),
+    transparent 70%);
+
+  opacity: 0;
+
+  transition: 0.4s ease;
+}
+
+.social-card:hover::before {
+  opacity: 1;
+}
+
+.social-card:hover {
+  transform:
+    translateY(-8px);
+
+  box-shadow:
+    0 12px 35px rgba(0,0,0,0.35),
+    0 0 25px rgba(123,47,247,0.25);
+}
+
+.social-card i {
+  font-size: 2rem;
+
+  margin-bottom: 18px;
+
+  transition: 0.35s ease;
+}
+
+.social-card:hover i {
+  transform:
+    scale(1.15)
+    rotate(-5deg);
+}
+
+.social-content h3 {
+  font-family: 'Inter', sans-serif;
+
+  margin-bottom: 6px;
+}
+
+.social-content p {
+  font-size: 14px;
+
+  color: rgba(255,255,255,0.7);
+}
+/* =========================================
+   FIND ME
+========================================= */
+
+.find-me {
+  margin-top: 70px;
+
+  width: 100%;
+}
+
+.find-me h2 {
+  font-family: 'Inter', sans-serif;
+
+  font-size: 2rem;
+
+  margin-bottom: 25px;
+
+  text-align: center;
+}
+
+.social-grid {
+  display: flex;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 22px;
+}
+@media (max-width: 768px) {
+
+  .social-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .social-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+}
+.social-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }

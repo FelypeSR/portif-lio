@@ -1,39 +1,71 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Cria uma linha do tempo principal. 
-  // O 'ease: "power3.out"' dá aquele aspecto fluido de desaceleração suave no final.
   const tl = gsap.timeline({ defaults: { ease: "power3.out", duration: 1 } });
 
-  // 1. Anima a Navbar descendo do topo
   tl.from(".navbar", { 
     y: -30, 
     opacity: 0, 
     duration: 0.8 
   })
-
-  // 2. Anima o Avatar (surge crescendo levemente)
   .from(".avatar", { 
     scale: 0.9, 
     opacity: 0, 
     duration: 0.8 
-  }, "-=0.4") // O "-=0.4" faz essa animação começar 0.4s ANTES da anterior terminar
-
-  // 3. Anima o Título (H1) subindo suavemente
+  }, "-=0.4")
   .from(".content h1", { 
     y: 40, 
     opacity: 0 
   }, "-=0.6")
-
-  // 4. EFEITO FLUIDO NO TEXTO: Anima os parágrafos um por um (stagger)
   .from(".content p", { 
     y: 30, 
     opacity: 0, 
-    stagger: 0.2 // Cada parágrafo demora 0.2s para começar após o anterior
+    stagger: 0.2 
   }, "-=0.6")
-
-  // 5. Anima os Cards laterais vindo da direita em cascata
+  // Coloquei a animação dos project-cards na timeline principal também
+  .from(".project-card", {
+    y: 30,
+    opacity: 0,
+    stagger: 0.2,
+    duration: 1
+  }, "-=0.8")
   .from(".card", { 
     x: 40, 
     opacity: 0, 
-    stagger: 0.15 
+    stagger: 0.15,
+    // Isso é o que resolve o bug: o efeito flutuante só inicia no final da entrada
+    onComplete: () => {
+      gsap.to(".card", {
+        y: -8,
+        duration: 2.4,
+        stagger: 0.2,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+    }
   }, "-=0.6");
+
+  // CARD HOVER EFFECT
+document.querySelectorAll(".card").forEach((card) => {
+
+  card.addEventListener("mouseenter", () => {
+
+    gsap.to(card, {
+      scale: 1.03,
+      duration: 0.3,
+      ease: "power2.out"
+    });
+
+  });
+
+  card.addEventListener("mouseleave", () => {
+
+    gsap.to(card, {
+      scale: 1,
+      duration: 0.3,
+      ease: "power2.out"
+    });
+
+  });
+
+});
 });

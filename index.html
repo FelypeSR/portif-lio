@@ -1,70 +1,297 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <title>Felipe | Portfólio</title>
 
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Felipe | Portfolio</title>
+
+  <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Inter:wght@600;700&display=swap" rel="stylesheet">
 
+  <!-- ICONS -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- CSS -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="script.js" defer></script> 
+
+  <!-- JS -->
+  <script src="script.js" defer></script>
+
 </head>
 
 <body>
 
+  <!-- =========================================
+       NAVBAR
+  ========================================== -->
+
   <nav class="navbar">
+
     <a href="#">About me</a>
-    <a href="https://buscatextual.cnpq.br/buscatextual/visualizacv.do?id=K8382364U3&tokenCaptchar=0cAFcWeA5DKydNcogDj2tIdJXfXdAU0DrfII7AQohUg9F7-3LdIKD9VIwYklhz8olqR-UJ1CVn6-ye46XrqCyBbrgD4O6vm3KoJtGbHKfXxvXaLBEleb0ixf8ZeY5bC558A0J4Ydhh_mCFQfIPbFF1SA1YB0TfMpyjwMIVhh_j_qaO0t13dej-ecatGFCB5pdd1dB82I4saOtiB7j6Yq97NMHQ3tZ3lxXSdfL7hJVIgr_QWXhiNkqHXDHrATWHVKPdrs4kKUh-dC8Q-qVVnnXqzzzET8w4lgENLX3-kB5McP7HDDHBiacxCBNhUgqlNw_zPtU62iz0Z6p9qs7PhK_YaTJcdcw-z1aKaz0nUeP1hHVOz8j0mBDyq3kDgEJ0AHOaWtrr0fApPyIVYhNrHcvIn5v1SHn8eEORQk9MPU405a8WSFBZdED8zDISOBMIbF0Dti26h2TwOHF6O1ZoKODtbEwJeqLCoyQtcQX0rgmodJ0uqLyJtiiLdLE20uNIV_0iyTTa1rIl2Ry_Pa4_9HYSY0f3q4KsR6V93nBtDc1-HJfWtdcM5MxSu76NMWorvMcvuk0sjnT6OJq0-o3d-CBmf_r2bMXAA-cnDrZXNvLQ4HZx17zNCoOF-JJvvRqX2JOociPoXZ_q9VYaaGDfzjRh_7I6lJcrJyZkmG1bNPOsPdXlaXBoaGRUwJTe3mwpdcOh2fmRck1cz7x8KSRvkXzS_Ix1oxYSj30-5iq1QLzxbQCeMYalWfdhHjXrUNd1e0ecjTeyP1VPtI29zBklGlpYoG-isV7jFoXGXlj5JQ-XBngaX0nRZWuVoWXcUXVGE-xOfgK9hRQzAIBUJDBfQBZFrR2k25fqe75LWKv_SP5JQIlsbKXivedy3_OcdM_dYoo4G30ZkA7Fsb7fwpRFcWQu0o7f4ncWoUz3qRhv3tZHncKo7iCeR64VcmtWoofjsaL8lIHy1RfOWA3CgViACKi6uGjIJMZH6jHk-1VNgF3GSXPZKXPpuFfH7hquB4NlEDcollQoxJ_52zVqFElpXhKdQbyC_CdNKia_GJxTu-D1XEAw2vTcF2UWz62sN639TbE8MZdl3Xxe-NL8ZND8oJwm30gtr2xwdx-Rxg6PyLK39zCmIqhZ2EldZuqFImJ96Wbn7Izwuh1Dyf62f7yoks_yt6T2YKZ1H4_2D91_Y5M7msXuNtBTi9OOecYIHjQdI_ATRZbN_BmRativ7YKcuLotzVBH6KUofzmoLc8T9IjEbBMtQlkA_3WYyu4LuSCsSnmWmKOVzrIaK8mIQBN-WZaF1T5Mlczqob3JP3_MHrfOMadZO3You5BfY9PHGc74FZw7yEN5eCiHuLx5STrAtd_CQYStmb3AcxtFjVpz5J9HVqcydUyw5ccTgXC69PDnJ5k6rgTzEgVVrpBCiFkYLrMHxQs4br8AzUwr2G-mY2IEdvl1LDibAz_awmci5Zj7jqZe6SfWX0q8AWsXfFqBWWkWVqSuuBF83NPoq6cyCMmV2cKD6V2NzO0Kqh3DYOGD_3YOHWEvySKUGJU8aG_rM5glCrLVqgWNlWk3mmlPoPCxfdaaEIK8pokjO8WlvT1AHWa0fX2D1duobUkSMAAa8YsYim1MsNZ41Bg6YMurqO3V9ZkgtBFbHqqVYD141loPhskh5D4IZ4xJrIt_Rug3Bvxsl0RTqBb2NzG_1mHGMksoGuXEUDzJ1_amD211tIkaxPe1AZoQhlnJn28DSIJ1jjDvODJbFOontnaXlg7WSc_Mf-ASmfUcG7J4anLntCT_OFiZh9SdRDAlNfA5bSriOtogvB3rgGUEJFuTUupl2p7bZ7E8S7c4-ytIbsmIf_vMnOtmoPCrOgf2iyTPmXfkGGj76G4YzQ6RtLva3Rvpn-mk-y-pCHgRP3TTMd4xZ2cCsaGSeuekc0wNBQAY4if1mz1h7HN_xbPulfbvUOvKK47Mnhhtrc0s3qZXQii3Hhb_iV54QTi4LO1BselFyMiJdfv74XmsWLHO44p1psjPjSogMzCeNiFNydrSKYaHJp2mGA4VXhFGqp0S5QShMQEA7QySDd6u9-Jv60XSKUN4LwFU7TGUeaO70hM47gTANaQjSaWodZiUZrIAdxkorno01Xb-tUd_LVDO67xJbLznI7XoLf3OgoLBnlNZ0_ksrz2puQTD9jXwbSZ7Jv9fJjYdZY9a5rf7wnpyrGhl1b118RvrcPgUAp4mkYFfXIvQdFSrH7A4d6JlkLWEA7ER">Projects</a>
-    <a href="assets/curriculofelipe (2).pdf">Currículo</a>
-    <a href="#"><i>Design</i></a>
-    <a href="#">Find me</a>
+
+    <a href="assets/curriculofelipe (2).pdf">
+      Currículo
+    </a>
+
+    <a href="#">
+      <i>Design</i>
+    </a>
+
+    <a href="#findme">
+      Find me
+    </a>
+
   </nav>
+
+  <!-- =========================================
+       MAIN CONTAINER
+  ========================================== -->
 
   <main class="container">
 
+    <!-- AVATAR -->
+
     <div class="avatar">
-      <img src="assets/img2.jpeg">
-      </div>
+      <img src="assets/img2.jpeg" alt="Felipe">
+    </div>
+
+    <!-- CONTENT -->
 
     <section class="content">
-      <h1>Hello World! My name is Felipe Santos.</h1>
-      <p>
-        I'm 26 years old and a Computer Science undergraduate. I love math and computational thinking. Currently, I'm diving deep into studying Artificial Neural Networks. I wouldn't call myself a programming language developer, but I love to innovate. I really enjoy working with C++, Flutter, Java, and Python (the latter being my go-to for neural networks).
-      </p>
-      <p>
-        Off the keyboard, I like playing games, mostly FPS and (you can judge me) Pokémon. I work to pay for my booster packs and to help my beloved mother. I'm a simple man.
-      </p>
-       <h2> Projects
-      </h2>
-      <p>I specialize in mobile application development for education, combining technologies like Android and
-        Unity with active learning methodologies such as Problem-Based Learning (PBL) and Computational
-        Thinking. My goal is to create interactive and meaningful learning experiences that improve student
-        engagement and understanding.
+
+      <h1>
+        Machine Learning<br>
+        & Backend Developer
+      </h1>
+
+      <p class="subtitle">
+
+        Hello World! My name is Felipe Santos.
+
+        I'm 26 years old and a Computer Science undergraduate.
+        I love math, computational thinking and educational technology.
+
+        Currently, I'm diving deep into Artificial Neural Networks,
+        Backend Development and Mobile Applications.
 
       </p>
+
+      <p>
+
+        I enjoy creating meaningful applications using Python,
+        Flutter, Firebase, Unity and modern software architecture.
+
+      </p>
+
+      <p>
+
+        My focus is combining technology, AI and education
+        to create engaging learning experiences.
+
+      </p>
+
+      <!-- TECH STACK -->
+
+      <div class="tech-stack">
+
+        <span>Python</span>
+
+        <span>Flutter</span>
+
+        <span>Firebase</span>
+
+        <span>Machine Learning</span>
+
+        <span>Unity</span>
+
+        <span>C++</span>
+
+      </div>
+
+      <!-- =========================================
+           PROJECTS
+      ========================================== -->
+
+      <section class="projects">
+
+        <h2>Projects</h2>
+
+        <div class="project-grid">
+
+          <div class="project-card">
+
+            <h3>Educational Game</h3>
+
+            <p>
+              Unity educational mobile game using
+              computational thinking and PBL methodologies.
+            </p>
+
+          </div>
+
+          <div class="project-card">
+
+            <h3>Neural Network Studies</h3>
+
+            <p>
+              Deep learning experiments focused on
+              image recognition and CNN architectures.
+            </p>
+
+          </div>
+
+          <div class="project-card">
+
+            <h3>Flutter Applications</h3>
+
+            <p>
+              Mobile applications integrated with Firebase
+              and modern responsive UI.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- =========================================
+           FIND ME
+      ========================================== -->
+
+      <section class="find-me" id="findme">
+
+        <h2>More</h2>
+
+        <div class="social-grid">
+
+          <!-- GITHUB -->
+
+          <a href="https://github.com/"
+          target="_blank"
+          class="social-card">
+
+            <i class="fab fa-github"></i>
+
+            <div class="social-content">
+
+              <h3>GitHub</h3>
+
+              <p>
+                Projects
+              </p>
+
+            </div>
+
+          </a>
+
+          <!-- LINKEDIN -->
+
+          <a href="https://linkedin.com/"
+          target="_blank"
+          class="social-card">
+
+            <i class="fab fa-linkedin"></i>
+
+            <div class="social-content">
+
+              <h3>LinkedIn</h3>
+
+              <p>
+                Professional profile
+              </p>
+
+            </div>
+
+          </a>
+
+          <!-- EMAIL -->
+
+          <a href="mailto:test@test.com"
+          class="social-card">
+
+            <i class="fas fa-envelope"></i>
+
+            <div class="social-content">
+
+              <h3>Email</h3>
+
+              <p>
+                Let's build something
+              </p>
+
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
     </section>
 
+    <!-- =========================================
+         SIDE CARDS
+    ========================================== -->
+
     <aside class="side">
+
       <div class="card">
-        <img src="assets/me.png" alt="música">
-        <p>I like to listen to Kreator and Slipknot</p>
+
+        <img src="assets/me.png" alt="music">
+
+        <span class="card-tag">
+          NOW PLAYING
+        </span>
+
+        <p>
+          Listening to Kreator while debugging neural networks.
+        </p>
+
       </div>
 
       <div class="card">
-        <img src="assets/img.jpg" alt="gato">
-        <p>This is my cat</p>
+
+        <img src="assets/img.jpg" alt="cat">
+
+        <span class="card-tag">
+          ROOM BOSS
+        </span>
+
+        <p>
+          My cat supervises every line of code.
+        </p>
+
       </div>
 
       <div class="card">
-        <img src="assets/ricky.png" alt="projeto">
-        <p>I don´t know to say about that</p>
+
+        <img src="assets/ricky.png" alt="pokemon">
+
+        <span class="card-tag">
+          SIDE QUEST
+        </span>
+
+        <p>
+          Buying Pokémon booster packs instead of saving money.
+        </p>
+
       </div>
+
     </aside>
 
   </main>
 
 </body>
+
 </html>
